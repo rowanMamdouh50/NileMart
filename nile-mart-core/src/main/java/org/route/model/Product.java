@@ -6,15 +6,28 @@ import java.math.BigDecimal;
 
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
+
 @ToString
-@EqualsAndHashCode
+
 @Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Product {
-    private String name;
-    private String sku;
-    private BigDecimal price;
-    private String category;
-    private boolean isActive;
-   }
+
+    @EqualsAndHashCode.Include
+    private final String sku;
+    private final String name;
+    private final Category category;
+    private final BigDecimal price;
+    @Setter
+    private int stockQuantity;
+
+    public Product(String sku, String name, Category category,
+                   BigDecimal price, int stockQuantity) {
+        this.sku = sku;
+        this.name = name;
+        this.category = category;
+        this.price = price;
+        this.stockQuantity = stockQuantity;
+    }
+}
+

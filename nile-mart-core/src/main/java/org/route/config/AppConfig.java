@@ -1,21 +1,25 @@
 package org.route.config;
 
 
+import org.route.service.ProductService;
 import org.springframework.context.annotation.*;
 import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 
+import java.time.Clock;
 
 @Configuration
-@ComponentScan
-//@ImportResource("/beans.xml")
-@PropertySource("/application.properties")
-@EnableAspectJAutoProxy
+@ComponentScan("org.route")
+@PropertySource("classpath:application.properties")
+
 public class AppConfig {
 
-    @Bean
-    PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer() {
-        return new PropertySourcesPlaceholderConfigurer();
-    }
+  //  @Bean
+//    PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer() {
+//        return new PropertySourcesPlaceholderConfigurer();
+//    }
 
 //    @Bean
 //    @Scope("prototype")
@@ -38,4 +42,10 @@ public class AppConfig {
 //        return new PromotionalPricingService(BigDecimal.valueOf(10));
 //    }
 
+    @Bean
+    public Clock clock() {
+        return Clock.systemDefaultZone();
+    }
+
 }
+

@@ -1,0 +1,11 @@
+package org.route.controller;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data@NoArgsConstructor
+public class AddItemForm {
+    private Integer cartNumber;
+    private String sku;
+    private Integer quantity;
+}

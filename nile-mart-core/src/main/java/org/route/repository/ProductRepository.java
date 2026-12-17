@@ -2,8 +2,15 @@ package org.route.repository;
 
 import org.route.model.Product;
 
+
 import java.util.Optional;
 
-public interface ProductRepository {
-    Optional<Product> findBySku(String sku);
+//@org.springframework.stereotype.Repository
+public interface ProductRepository extends BasicRepository<Product,String> {
+     default Optional<Product> findBySku(String sku) {
+        return findById(sku);
+    }
+
 }
+
+
